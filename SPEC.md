@@ -97,6 +97,7 @@ Feature: Report an incident
       Given Ola has selected "Sinsenkrysset" on the map
       When he cancels the report
       Then there is no dot at "Sinsenkrysset"
+      And no incident is saved
 
   @REQ-2.2
   Rule: A report must have a type and a description

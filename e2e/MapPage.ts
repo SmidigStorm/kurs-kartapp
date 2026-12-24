@@ -45,12 +45,27 @@ export class MapPage {
   }
 
   async expectDot(type: string, placeName: string) {
-    const expected = await this.pixelOf(placeName);
-    const dot = this.dots.and(this.page.getByRole('button', { name: type }));
-    await expect(dot).toHaveCount(1);
-    const box = (await dot.boundingBox())!;
-    expect(Math.abs(box.x + box.width / 2 - expected.x)).toBeLessThan(2);
-    expect(Math.abs(box.y + box.height / 2 - expected.y)).toBeLessThan(2);
+    await expect.poll(() => this.dotsAt(placeName)).toEqual([type]);
+  }
+
+  async expectNoDot(placeName: string) {
+    await expect.poll(() => this.dotsAt(placeName)).toEqual([]);
+  }
+
+  /** The types of the dots that have their centre at a place. */
+  private async dotsAt(placeName: string): Promise<(string | null)[]> {
+    const { x, y } = await this.pixelOf(placeName);
+    return this.dots.evaluateAll(
+      (dots, place) =>
+        dots
+          .filter((dot) => {
+            const box = dot.getBoundingClientRect();
+            const distance = Math.hypot(box.x + box.width / 2 - place.x, box.y + box.height / 2 - place.y);
+            return distance < 3;
+          })
+          .map((dot) => dot.getAttribute('title')),
+      { x, y },
+    );
   }
 
   private pixelOf(name: string) {

@@ -61,7 +61,10 @@ When('he tries to report {string} with no type', async ({ mapPage }, description
   mapPage.sendReport({ description }),
 );
 
-When('he cancels the report', async ({ mapPage }) => mapPage.cancelReport());
+When('he cancels the report', async ({ mapPage }) => {
+  await mapPage.cancelReport();
+  await expect(mapPage.form).toBeHidden();
+});
 
 Then(/^s?he sees a dot for "(.+)" at "(.+)"$/, async ({ mapPage }, type: string, placeName: string) =>
   mapPage.expectDot(type, placeName),
@@ -72,11 +75,7 @@ Then('she sees the map with no dots', async ({ mapPage, page }) => {
   await expect(mapPage.dots).toHaveCount(0);
 });
 
-Then('there is no dot at {string}', async ({ mapPage, incidents }, _placeName: string) => {
-  await expect(mapPage.form).toBeHidden();
-  await expect(mapPage.dots).toHaveCount(0);
-  expect(await incidents.list()).toEqual([]);
-});
+Then('there is no dot at {string}', async ({ mapPage }, placeName: string) => mapPage.expectNoDot(placeName));
 
 Then('she sees the type {string}', async ({ mapPage }, type: string) => {
   await expect(mapPage.report.getByRole('heading')).toHaveText(type);

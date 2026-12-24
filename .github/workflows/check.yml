@@ -1,0 +1,26 @@
+# Start by hand before a course: checks a clean installation on each operating system.
+name: check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ['20.19.0', 'lts/*']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run verify-setup
+      - run: npm run reset
+      - run: npm run test:e2e
+      - run: node tools/requirements-viewer/dist/viewer.mjs build

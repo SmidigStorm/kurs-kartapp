@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import type { Position } from '../frontend/src/map/TrafficMap.tsx';
 
 const PLACES: Record<string, Position> = {
@@ -26,11 +26,11 @@ function worldPixel({ latitude, longitude }: Position, zoom: number) {
 /** Where a position is in the window, while the map has its start position and start zoom. */
 export async function windowPixel(page: Page, position: Position, start: { center: Position; zoom: number }) {
   const box = await page.locator('.leaflet-container').boundingBox();
-  expect(box, 'the map is visible').not.toBeNull();
+  if (!box) throw new Error('The map is not visible');
   const point = worldPixel(position, start.zoom);
   const center = worldPixel(start.center, start.zoom);
   return {
-    x: box!.x + box!.width / 2 + point.x - center.x,
-    y: box!.y + box!.height / 2 + point.y - center.y,
+    x: box.x + box.width / 2 + point.x - center.x,
+    y: box.y + box.height / 2 + point.y - center.y,
   };
 }

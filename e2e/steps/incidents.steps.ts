@@ -14,9 +14,12 @@ Given('no incidents are reported', async ({ incidents }) => {
   expect(await incidents.list()).toEqual([]);
 });
 
-Given(/^(?:an )?"(.+)" (?:is|are) reported at "([^"]+)"$/, async ({ incidents }, type: string, placeName: string) => {
-  await incidents.add({ type: typeOf(type), description: 'Invented incident', ...place(placeName) });
-});
+Given(
+  /^(?:an )?"(.+)" (?:is|are) reported at "([^"]+)"$/,
+  async ({ incidents }, type: string, placeName: string) => {
+    await incidents.add({ type: typeOf(type), description: 'Invented incident', ...place(placeName) });
+  },
+);
 
 Given(
   'an {string} is reported at {string} with the description {string}',
@@ -44,9 +47,13 @@ Given(
 
 When(/^\w+ opens the map(?: again)?$/, async ({ mapPage }) => mapPage.open());
 
-When('she selects the dot at {string}', async ({ mapPage }, placeName: string) => mapPage.selectPlace(placeName));
+When('she selects the dot at {string}', async ({ mapPage }, placeName: string) =>
+  mapPage.selectPlace(placeName),
+);
 
-When('he selects {string} on the map', async ({ mapPage }, placeName: string) => mapPage.selectPlace(placeName));
+When('he selects {string} on the map', async ({ mapPage }, placeName: string) =>
+  mapPage.selectPlace(placeName),
+);
 
 When(
   'he reports an {string} with the description {string}',
@@ -86,7 +93,8 @@ Then('she sees the description {string}', async ({ mapPage }, description: strin
 });
 
 Then('she sees when it was reported', async ({ mapPage, incidents }) => {
-  await expect(mapPage.report.locator('time')).toHaveAttribute('datetime', (await incidents.list())[0]!.reportedAt);
+  const [incident] = await incidents.list();
+  await expect(mapPage.report.locator('time')).toHaveAttribute('datetime', incident?.reportedAt ?? '');
 });
 
 Then('he is told that the description is missing', async ({ mapPage }) => {

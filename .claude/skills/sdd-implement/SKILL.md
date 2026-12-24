@@ -29,7 +29,7 @@ Do not make a test weaker so that it passes. Do not skip a test. Do not change a
 
 ## 3. Run all checks
 
-`npm run typecheck`, `npm test` and `npm run test:e2e`. All must pass. No example of the item can be skipped: a
+`npm run typecheck`, `npm run lint`, `npm test` and `npm run test:e2e`. All must pass. No example of the item can be skipped: a
 skipped example has a step with no code.
 
 ## 4. If something fails

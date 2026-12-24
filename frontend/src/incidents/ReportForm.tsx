@@ -1,4 +1,10 @@
-import { DESCRIPTION_MAX_LENGTH, INCIDENT_TYPES, type Incident, type IncidentType, type ReportErrors } from 'contract';
+import {
+  DESCRIPTION_MAX_LENGTH,
+  INCIDENT_TYPES,
+  type Incident,
+  type IncidentType,
+  type ReportErrors,
+} from 'contract';
 import { type FormEvent, useState } from 'react';
 import type { Position } from '../map/TrafficMap.tsx';
 import { reportIncident } from './api.ts';
@@ -37,6 +43,7 @@ export function ReportForm({ position, onSaved, onCancel }: Props) {
       <label htmlFor="type">Type</label>
       <select
         id="type"
+        // biome-ignore lint/a11y/noAutofocus: the form opens because the person selected a place
         autoFocus
         value={type}
         onChange={(event) => setType(event.target.value as IncidentType | '')}

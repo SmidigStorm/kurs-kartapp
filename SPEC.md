@@ -188,6 +188,7 @@ Node 20 and Node 26. libSQL has no binary for Windows on ARM.
 | `npm run dev` | Starts the backend and the frontend |
 | `npm run reset` | Makes the database again with about eight example incidents |
 | `npm run typecheck` | Checks the types |
+| `npm run lint`, `npm run format` | Checks the code with Biome, or corrects it |
 | `npm test` | Unit and integration tests |
 | `npm run test:e2e` | Runs the feature files in a browser and writes the test report |
 | `npm run requirements` | Opens the requirements viewer on localhost |
@@ -244,7 +245,7 @@ The wishes are short and not fully clear on purpose. The pair uses `sdd-spec` to
 The base app is ready when:
 
 1. A fresh clone on Node 20.19 and on the current LTS gets PASS from `npm run verify-setup`.
-2. `npm run typecheck`, `npm test` and `npm run test:e2e` pass on both versions.
+2. `npm run typecheck`, `npm run lint`, `npm test` and `npm run test:e2e` pass on both versions.
 3. The requirements viewer shows REQ-1 and REQ-2 with all examples passed.
 4. Somebody has built the first extension with the four skills, from the wish to passing tests, in a
    separate clone. That solution is not in this repository.

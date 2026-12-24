@@ -21,7 +21,7 @@ export default defineConfig({
     browserName: 'chromium',
     screenshot: 'only-on-failure',
   },
-  // Own ports and an own database: `npm run dev` can run at the same time.
+  // Own ports, database and Vite mode: `npm run dev` can run at the same time.
   webServer: [
     {
       command: 'npm run start -w backend',
@@ -29,7 +29,7 @@ export default defineConfig({
       env: { API_PORT: String(API_PORT) },
     },
     {
-      command: `npm run dev -w frontend -- --port ${APP_PORT}`,
+      command: `npm run dev -w frontend -- --mode e2e --port ${APP_PORT}`,
       url: `http://localhost:${APP_PORT}`,
       env: { API_PORT: String(API_PORT) },
     },

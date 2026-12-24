@@ -18,7 +18,8 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 ## Commands
 
 - `npm run dev`: start the app on http://localhost:5173
-- `npm run typecheck`, `npm test`, `npm run test:e2e`: the checks
+- `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`: the checks
+- `npm run format`: correct the format and the simple lint errors
 - `npm run test:e2e -- --grep "@REQ-1.2.1"`: one example
 - `npm run db:generate`: make a migration after a change to a `table.ts` file
 - `npm run reset`: make the database again with example incidents
@@ -26,7 +27,7 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 
 ## Rules
 
-- A change is done only when all three checks pass.
+- A change is done only when all four checks pass.
 - Change the requirement in `features/` before you change the behaviour. Use the `sdd-` skills for a new wish.
 - Declare each value that the backend and the frontend share one time, in `contract/`.
 - Show text from people as text, never as HTML.

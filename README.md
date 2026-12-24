@@ -25,6 +25,8 @@ npm run dev
 | `npm run dev` | Starts the app |
 | `npm run reset` | Makes the database again with eight example incidents. Stop the app first |
 | `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks the code style and finds common errors |
+| `npm run format` | Corrects the format and the simple lint errors |
 | `npm test` | Runs the unit and integration tests |
 | `npm run test:e2e` | Runs the requirements as tests in a browser |
 | `npm run requirements` | Shows the requirements and the last test results on http://localhost:4173 |

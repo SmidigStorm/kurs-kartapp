@@ -24,7 +24,8 @@ export function IncidentMarker({ incident }: { incident: Incident }) {
           <h2>{label}</h2>
           <p>{incident.description}</p>
           <p>
-            Reported <time dateTime={incident.reportedAt}>{new Date(incident.reportedAt).toLocaleString()}</time>
+            Reported{' '}
+            <time dateTime={incident.reportedAt}>{new Date(incident.reportedAt).toLocaleString()}</time>
           </p>
         </article>
       </Popup>

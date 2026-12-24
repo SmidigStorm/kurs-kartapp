@@ -13,8 +13,9 @@ describe('/api/incidents', () => {
     app = createApp(incidentRepository(await openDatabase(':memory:')));
   });
 
-  const post = (body: unknown) =>
-    app.request('/api/incidents', { method: 'POST', body: JSON.stringify(body) });
+  const send = (body: string, contentType: string) =>
+    app.request('/api/incidents', { method: 'POST', body, headers: { 'Content-Type': contentType } });
+  const post = (body: unknown) => send(JSON.stringify(body), 'application/json');
   const list = async () => (await app.request('/api/incidents')).json();
 
   it('saves a report and gives it an id and a time', async () => {
@@ -42,9 +43,12 @@ describe('/api/incidents', () => {
   });
 
   it('refuses a body that is not JSON', async () => {
-    const response = await app.request('/api/incidents', { method: 'POST', body: 'not json' });
+    expect((await send('not json', 'application/json')).status).toBe(400);
+  });
 
-    expect(response.status).toBe(400);
+  it('refuses a report without the content type JSON, which another website can send', async () => {
+    expect((await send(JSON.stringify(report), 'text/plain')).status).toBe(400);
+    expect(await list()).toEqual([]);
   });
 
   it('accepts all the example incidents', async () => {

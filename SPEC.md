@@ -1,0 +1,248 @@
+# Specification: traffic incident map
+
+Status: draft for review. Nothing is built before this document is approved.
+
+## 1. Purpose
+
+Developers use this repository to practise development together with AI agents. They get a small app
+that works. Then they extend it with their agents.
+
+The app must be small enough to understand quickly. Things that are missing are missing on purpose:
+they are work for the participants.
+
+## 2. How the repository is used
+
+- Participants work in pairs. Each pair runs the full app on its own computer, with its own database.
+- All pairs build the same first extension (section 7). Then each pair selects extensions from the wish
+  list, or makes its own.
+- Pairs work in their local clone. They do not push to this repository.
+
+## 3. The base app
+
+The words the app uses:
+
+| Term | Meaning |
+|---|---|
+| Incident | Something on the road that other people should know about |
+| Report | What a person writes about an incident: type, description and position |
+| Dot | The mark on the map that shows where an incident is |
+| Type | Accident, Queue, Roadworks or Obstruction |
+
+An incident has these fields:
+
+| Field | Rule |
+|---|---|
+| `id` | Made by the server |
+| `type` | `ACCIDENT`, `QUEUE`, `ROADWORKS` or `OBSTRUCTION` |
+| `description` | Text, 1 to 500 characters after spaces at the start and the end are removed |
+| `latitude`, `longitude` | The position of the dot: -90 to 90, and -180 to 180 |
+| `reportedAt` | Time in UTC, set by the server |
+
+### Requirements
+
+These requirements become the feature files in `features/`. The end-to-end tests run them.
+
+```gherkin
+@REQ-1
+Feature: See incidents on the map
+  A road user sees where incidents are, and reads what others reported.
+
+  @REQ-1.1
+  Rule: Each reported incident is a dot at its position
+
+    @REQ-1.1.1
+    Example: Two incidents give two dots
+      Given an "Accident" is reported at "Carl Berners plass"
+      And "Roadworks" is reported at "Majorstuen"
+      When Kari opens the map
+      Then she sees a dot for "Accident" at "Carl Berners plass"
+      And she sees a dot for "Roadworks" at "Majorstuen"
+
+    @REQ-1.1.2
+    Example: No incidents
+      Given no incidents are reported
+      When Kari opens the map
+      Then she sees the map with no dots
+
+  @REQ-1.2
+  Rule: A dot opens the report
+
+    @REQ-1.2.1
+    Example: Kari reads a report
+      Given an "Accident" is reported at "Carl Berners plass" with the description "Two cars, left lane closed"
+      And Kari has the map open
+      When she selects the dot at "Carl Berners plass"
+      Then she sees the type "Accident"
+      And she sees the description "Two cars, left lane closed"
+      And she sees when it was reported
+```
+
+```gherkin
+@REQ-2
+Feature: Report an incident
+  A road user puts a dot on the map and writes what happened there.
+
+  @REQ-2.1
+  Rule: A report belongs to the place that the person selected on the map
+
+    @REQ-2.1.1
+    Example: Ola reports an obstruction
+      Given Ola has the map open
+      When he selects "Sinsenkrysset" on the map
+      And he reports an "Obstruction" with the description "Tree across the road"
+      Then he sees a dot for "Obstruction" at "Sinsenkrysset"
+
+    @REQ-2.1.2
+    Example: Ola cancels
+      Given Ola has selected "Sinsenkrysset" on the map
+      When he cancels the report
+      Then there is no dot at "Sinsenkrysset"
+
+  @REQ-2.2
+  Rule: A report must have a type and a description
+
+    @REQ-2.2.1
+    Example: The description is empty
+      Given Ola has selected "Sinsenkrysset" on the map
+      When he tries to report an "Obstruction" with no description
+      Then he is told that the description is missing
+      And no incident is saved
+
+    @REQ-2.2.2
+    Example: The type is not selected
+      Given Ola has selected "Sinsenkrysset" on the map
+      When he tries to report "Tree across the road" with no type
+      Then he is told that the type is missing
+      And no incident is saved
+
+  @REQ-2.3
+  Rule: A saved report stays
+
+    @REQ-2.3.1
+    Example: The map is opened again
+      Given Ola has reported an "Obstruction" at "Sinsenkrysset"
+      When he opens the map again
+      Then he sees a dot for "Obstruction" at "Sinsenkrysset"
+```
+
+### Not in the base app
+
+Edit, delete, filter, search, severity, confirmation, expiry, photos, login, users, live updates and
+sharing between computers.
+
+## 4. Technical design
+
+TypeScript in all parts, in one npm workspace:
+
+| Folder | Content |
+|---|---|
+| `contract/` | Incident types and the request and response schemas (Zod). Each value is declared here once |
+| `backend/` | HTTP API with Hono. SQLite through Drizzle |
+| `frontend/` | React and Vite. Map with Leaflet |
+| `features/` | The requirements as Gherkin |
+| `e2e/` | Test steps, run with Playwright through playwright-bdd |
+| `tools/requirements-viewer/` | The requirements viewer, one built file (section 6) |
+
+API:
+
+| Call | Result |
+|---|---|
+| `GET /api/incidents` | All incidents, newest first |
+| `POST /api/incidents` | Makes an incident. Returns 201, or 400 with one message for each field that is wrong |
+
+### Node 20
+
+The app must install, run and pass all tests on Node 20.19 or later. Current major versions of some
+packages need Node 22, so use these lines: Vitest 4, better-sqlite3 12, Hono 4. Run the backend with `tsx`,
+because Node 20 cannot run TypeScript files directly. Commit `package-lock.json`.
+
+Installation must not compile native code. `better-sqlite3` downloads a prebuilt binary from GitHub:
+test this on macOS, Windows and Linux.
+
+### Map
+
+- Tiles come from OpenStreetMap: `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. No API key.
+- Show "© OpenStreetMap contributors" on the map, with a link to the copyright page.
+- The tile address is one setting, so that it can be changed if a network blocks it.
+- Do not download tiles in bulk, and do not store them for offline use. The OpenStreetMap policy forbids it.
+- If tiles do not load, the dots and the report form still work.
+- Automated tests use a local placeholder tile and never call the tile server.
+- The map opens on Oslo.
+
+### Data and security
+
+- All incidents are invented. No personal data, no login.
+- The servers listen on `localhost` only.
+- The browser shows a description as text, never as HTML.
+- Reports stay in the local SQLite file, which git ignores. The map is the only part of the app that uses the internet.
+- No keys or passwords in the repository.
+
+## 5. Commands
+
+| Command | What it does |
+|---|---|
+| `npm run verify-setup` | Checks the computer and prints PASS or FAIL, with a fix for each fault |
+| `npm run dev` | Starts the backend and the frontend |
+| `npm run reset` | Makes the database again with about eight example incidents |
+| `npm run typecheck` | Checks the types |
+| `npm test` | Unit and integration tests |
+| `npm run test:e2e` | Runs the feature files in a browser and writes the test report |
+| `npm run requirements` | Opens the requirements viewer on localhost |
+
+The end-to-end tests use their own database. They must not change the database of the developer.
+
+## 6. Setup for agents
+
+The repository contains:
+
+- **`CLAUDE.md`**, short: what the app is, the folders, the commands, and the rule that a change is done
+  only when the tests pass.
+- **Four skills and one reviewer agent**, from the `sdd-lite` kit: `sdd-spec`, `sdd-plan`, `sdd-tasks` and
+  `sdd-implement`, plus `spec-reviewer`. Work items are Markdown files in the repository.
+- **The requirements viewer**, a neutral version of Grimoire. It reads `features/`, runs only on the
+  local computer, and shows each requirement with its rules, examples, open questions and test results.
+
+Changes that are necessary in the viewer:
+
+- Remove the logo, the colours, the examples and the names from the version it is copied from.
+- Add English text. That version has Norwegian text only.
+- Read requirements from `features/` and the test report from `results/cucumber.json`.
+
+Changes that are necessary in the kit:
+
+- `sdd-spec` gives each requirement, rule and example an id tag, as in section 3. The viewer needs them.
+- `sdd-spec` writes an open question in the feature file in the format that the viewer reads.
+
+No MCP server is set up in the repository. Participants connect one themselves.
+
+## 7. Extensions
+
+The wishes are short and not fully clear on purpose. The pair uses `sdd-spec` to find out what they mean.
+
+**First extension, for all pairs**
+
+> "There are too many dots. I only want to see the types I care about."
+
+**Wish list**
+
+| Wish | What makes it interesting |
+|---|---|
+| "I need to see which incidents are serious." | New field, existing data, colours that all can tell apart |
+| "Is it still there? Let people confirm it." | Counting, and what stops one person from confirming many times |
+| "Old incidents should go away by themselves." | Time, and different rules for each type |
+| "I wrote something wrong and want to fix it." | Edit and delete with no users in the app |
+| "What is near me?" | Distance, position in the browser, and a person who says no to sharing it |
+| "Five people reported the same accident." | When two reports are the same incident |
+| "I want to see new incidents without reloading." | Live updates |
+| "Our other system needs these incidents." | Export or an MCP server on top of the API |
+
+## 8. Done
+
+The base app is ready when:
+
+1. A fresh clone on Node 20.19 and on the current LTS gets PASS from `npm run verify-setup`.
+2. `npm run typecheck`, `npm test` and `npm run test:e2e` pass on both versions.
+3. The requirements viewer shows REQ-1 and REQ-2 with all examples passed.
+4. Somebody has built the first extension with the four skills, from the wish to passing tests, in a
+   separate clone. That solution is not in this repository.
+5. Installation is tested on macOS, Windows and Linux.

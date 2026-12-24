@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+results/
+site/
+.env*
+.sdd/config.json
+!tools/requirements-viewer/dist/

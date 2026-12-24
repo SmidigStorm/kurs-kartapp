@@ -1,0 +1,6 @@
+title: Traffic incident map
+requirements: features
+output: site
+results: results/cucumber.json
+issues:
+  - pattern: "^@(ITEM-\\d+)$"

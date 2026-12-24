@@ -1,0 +1,59 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { START_CENTER, START_ZOOM } from '../frontend/src/map/start.ts';
+import { place, windowPixel } from './places.ts';
+
+const TILE = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+/** What a road user can do and see on the page. */
+export class MapPage {
+  readonly dots: Locator;
+  readonly report: Locator;
+  readonly form: Locator;
+
+  constructor(private readonly page: Page) {
+    this.dots = page.locator('.dot:not(.dot-selected)');
+    this.report = page.getByRole('article', { name: 'Report' });
+    this.form = page.getByRole('form', { name: 'Report an incident' });
+  }
+
+  async open() {
+    // The tests never load tiles from OpenStreetMap: its policy does not allow automated loading.
+    await this.page.route('https://tile.openstreetmap.org/**', (route) =>
+      route.fulfill({ contentType: 'image/png', body: TILE }),
+    );
+    const loaded = this.page.waitForResponse('**/api/incidents');
+    await this.page.goto('/');
+    await loaded;
+  }
+
+  async selectPlace(name: string) {
+    const { x, y } = await this.pixelOf(name);
+    await this.page.mouse.click(x, y);
+  }
+
+  async sendReport({ type, description }: { type?: string; description?: string }) {
+    if (type) await this.form.getByLabel('Type').selectOption(type);
+    if (description) await this.form.getByLabel('Description').fill(description);
+    await this.form.getByRole('button', { name: 'Report' }).click();
+  }
+
+  async cancelReport() {
+    await this.form.getByRole('button', { name: 'Cancel' }).click();
+  }
+
+  async expectDot(type: string, placeName: string) {
+    const expected = await this.pixelOf(placeName);
+    const dot = this.dots.and(this.page.getByRole('button', { name: type }));
+    await expect(dot).toHaveCount(1);
+    const box = (await dot.boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - expected.x)).toBeLessThan(2);
+    expect(Math.abs(box.y + box.height / 2 - expected.y)).toBeLessThan(2);
+  }
+
+  private pixelOf(name: string) {
+    return windowPixel(this.page, place(name), { center: START_CENTER, zoom: START_ZOOM });
+  }
+}

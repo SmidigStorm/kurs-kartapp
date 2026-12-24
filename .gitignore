@@ -4,5 +4,7 @@ data/
 results/
 site/
 .env*
-.sdd/config.json
 !tools/requirements-viewer/dist/
+
+.features-gen/
+test-results/

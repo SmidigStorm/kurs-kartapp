@@ -1,6 +1,6 @@
 # Specification: traffic incident map
 
-Status: draft for review. Nothing is built before this document is approved.
+Status: approved. The base app is built. Section 8 lists what must be true before the course.
 
 ## 1. Purpose
 

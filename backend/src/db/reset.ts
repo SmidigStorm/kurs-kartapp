@@ -5,7 +5,7 @@ import { DATABASE_FILE, openDatabase } from './client.ts';
 
 rmSync(DATABASE_FILE, { force: true });
 
-const incidents = incidentRepository(openDatabase(DATABASE_FILE));
-exampleIncidents.forEach((incident) => incidents.add(incident));
+const incidents = incidentRepository(await openDatabase(DATABASE_FILE));
+for (const incident of exampleIncidents) await incidents.add(incident);
 
 console.log(`Made ${DATABASE_FILE} with ${exampleIncidents.length} example incidents.`);

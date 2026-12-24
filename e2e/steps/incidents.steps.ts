@@ -11,17 +11,17 @@ function typeOf(label: string): IncidentType {
 }
 
 Given('no incidents are reported', async ({ incidents }) => {
-  expect(incidents.list()).toEqual([]);
+  expect(await incidents.list()).toEqual([]);
 });
 
 Given(/^(?:an )?"(.+)" (?:is|are) reported at "([^"]+)"$/, async ({ incidents }, type: string, placeName: string) => {
-  incidents.add({ type: typeOf(type), description: 'Invented incident', ...place(placeName) });
+  await incidents.add({ type: typeOf(type), description: 'Invented incident', ...place(placeName) });
 });
 
 Given(
   'an {string} is reported at {string} with the description {string}',
   async ({ incidents }, type: string, placeName: string, description: string) => {
-    incidents.add({ type: typeOf(type), description, ...place(placeName) });
+    await incidents.add({ type: typeOf(type), description, ...place(placeName) });
   },
 );
 
@@ -75,7 +75,7 @@ Then('she sees the map with no dots', async ({ mapPage, page }) => {
 Then('there is no dot at {string}', async ({ mapPage, incidents }, _placeName: string) => {
   await expect(mapPage.form).toBeHidden();
   await expect(mapPage.dots).toHaveCount(0);
-  expect(incidents.list()).toEqual([]);
+  expect(await incidents.list()).toEqual([]);
 });
 
 Then('she sees the type {string}', async ({ mapPage }, type: string) => {
@@ -87,7 +87,7 @@ Then('she sees the description {string}', async ({ mapPage }, description: strin
 });
 
 Then('she sees when it was reported', async ({ mapPage, incidents }) => {
-  await expect(mapPage.report.locator('time')).toHaveAttribute('datetime', incidents.list()[0]!.reportedAt);
+  await expect(mapPage.report.locator('time')).toHaveAttribute('datetime', (await incidents.list())[0]!.reportedAt);
 });
 
 Then('he is told that the description is missing', async ({ mapPage }) => {
@@ -99,5 +99,5 @@ Then('he is told that the type is missing', async ({ mapPage }) => {
 });
 
 Then('no incident is saved', async ({ incidents }) => {
-  expect(incidents.list()).toEqual([]);
+  expect(await incidents.list()).toEqual([]);
 });

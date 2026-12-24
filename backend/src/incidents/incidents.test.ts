@@ -9,8 +9,8 @@ const report = { type: 'ACCIDENT', description: 'Two cars', latitude: 59.9, long
 describe('/api/incidents', () => {
   let app: ReturnType<typeof createApp>;
 
-  beforeEach(() => {
-    app = createApp(incidentRepository(openDatabase(':memory:')));
+  beforeEach(async () => {
+    app = createApp(incidentRepository(await openDatabase(':memory:')));
   });
 
   const post = (body: unknown) =>

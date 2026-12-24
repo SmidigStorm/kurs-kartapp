@@ -7,9 +7,9 @@ import { MapPage } from './MapPage.ts';
 export const test = base.extend<{ incidents: IncidentRepository; mapPage: MapPage }>({
   incidents: [
     async ({}, use) => {
-      const db = openDatabase(DATABASE_FILE);
+      const db = await openDatabase(DATABASE_FILE);
       const incidents = incidentRepository(db);
-      incidents.clear();
+      await incidents.clear();
       await use(incidents);
       db.$client.close();
     },

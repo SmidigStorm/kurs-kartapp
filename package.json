@@ -30,7 +30,6 @@
     "vitest": "^4.1.12"
   },
   "allowScripts": {
-    "better-sqlite3": true,
     "esbuild": true
   }
 }

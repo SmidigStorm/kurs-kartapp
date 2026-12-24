@@ -7,18 +7,18 @@ import { incidentsTable } from './table.ts';
 /** The only place that reads and writes incidents in the database. */
 export function incidentRepository(db: Db) {
   return {
-    list(): Incident[] {
-      return db.select().from(incidentsTable).orderBy(desc(incidentsTable.reportedAt)).all();
+    async list(): Promise<Incident[]> {
+      return db.select().from(incidentsTable).orderBy(desc(incidentsTable.reportedAt));
     },
 
-    add(incident: NewIncident): Incident {
+    async add(incident: NewIncident): Promise<Incident> {
       const saved = { ...incident, id: randomUUID(), reportedAt: new Date().toISOString() };
-      db.insert(incidentsTable).values(saved).run();
+      await db.insert(incidentsTable).values(saved);
       return saved;
     },
 
-    clear(): void {
-      db.delete(incidentsTable).run();
+    async clear(): Promise<void> {
+      await db.delete(incidentsTable);
     },
   };
 }

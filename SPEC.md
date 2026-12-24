@@ -153,12 +153,13 @@ API:
 ### Node 20
 
 The app must install, run and pass all tests on Node 20.19 or later. Current major versions of some
-packages need Node 22, so use these lines: Vitest 4, better-sqlite3 12, Hono 4 and `@hono/node-server` 2.1
+packages need Node 22, so use these lines: Vitest 4, Hono 4 and `@hono/node-server` 2.1
 or earlier (2.2 needs Node 22). Run the backend with `tsx`,
 because Node 20 cannot run TypeScript files directly. Commit `package-lock.json`.
 
-Installation must not compile native code. `better-sqlite3` downloads a prebuilt binary from GitHub:
-test this on macOS, Windows and Linux.
+Installation must not compile native code. The SQLite package is libSQL: npm installs its prebuilt binary,
+and the same binary works on all versions of Node. `better-sqlite3` has no version with prebuilt binaries for both
+Node 20 and Node 26. libSQL has no binary for Windows on ARM.
 
 ### Map
 

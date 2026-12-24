@@ -1,4 +1,4 @@
-# Traffic incident map
+# Vektor
 
 A small practice app for a course in agentic development. You see a map, put a dot on it, and report a traffic
 incident at that place. All data is invented.
@@ -65,6 +65,4 @@ Work on your own branch. Do not push to this repository. [SPEC.md](SPEC.md) has 
 
 ## If something does not work
 
-- **The map is grey.** Your network blocks OpenStreetMap. The dots and the form still work. To use a different tile
-  server, start the app with the environment variable `VITE_TILE_URL`.
 - **A port is in use.** The app uses 3001 and 5173. The tests use 3101 and 5174. Stop the program that uses the port.

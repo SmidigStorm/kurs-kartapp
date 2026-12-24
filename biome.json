@@ -4,5 +4,8 @@
   "files": { "includes": ["**/*.{ts,tsx,mjs,json,css,html}", "!backend/drizzle", "!tools"] },
   "formatter": { "indentStyle": "space", "lineWidth": 110 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
-  "linter": { "domains": { "react": "recommended", "test": "recommended" } }
+  "linter": {
+    "domains": { "react": "recommended", "test": "recommended" },
+    "rules": { "style": { "noDescendingSpecificity": "off" } }
+  }
 }

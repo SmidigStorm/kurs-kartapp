@@ -1,4 +1,4 @@
-# Traffic incident map
+# Vektor, a traffic incident map
 
 A small app. A person puts a dot on a map and reports a traffic incident at that place. All data is invented.
 
@@ -9,8 +9,9 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 | `contract/` | The incident types and the validation (Zod). The backend and the frontend both use them |
 | `backend/src/incidents/` | `routes.ts` (HTTP), `repository.ts` (the only code that uses the table), `table.ts`, `examples.ts` |
 | `backend/src/db/` | Opens, migrates and resets the SQLite database |
-| `frontend/src/incidents/` | The form, the dots, and the calls to the API |
-| `frontend/src/map/` | The map. It knows positions, but not incidents |
+| `frontend/src/incidents/` | The form, the report, the list, the dots, and the calls to the API |
+| `frontend/src/map/` | The map. It knows positions, but not incidents. `oslo.svg` is large: do not read it |
+| `frontend/src/navigation/`, `pages/` | The menu, the front page and the About page |
 | `features/` | The requirements. Each example runs as a test in a browser |
 | `e2e/` | `steps/` connects the examples to `MapPage.ts`. `places.ts` has the position of each place name |
 | `.sdd/` | Work items with plans and tasks |
@@ -31,5 +32,5 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 - Change the requirement in `features/` before you change the behaviour. Use the `sdd-` skills for a new wish.
 - Declare each value that the backend and the frontend share one time, in `contract/`.
 - Show text from people as text, never as HTML.
-- Tests must not load tiles from OpenStreetMap. Its policy does not permit automated loading.
+- Use the colours at the top of `index.css`. Show a type with its icon, not with a colour.
 - Do not add a package that needs a later version than Node 20.19 or that compiles native code during installation.

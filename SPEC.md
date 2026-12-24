@@ -1,4 +1,4 @@
-# Specification: traffic incident map
+# Specification: Vektor, a traffic incident map
 
 Status: approved. The base app is built. Section 8 lists what must be true before the course.
 
@@ -75,6 +75,34 @@ Feature: See incidents on the map
       Then she sees the type "Accident"
       And she sees the description "Two cars, left lane closed"
       And she sees when it was reported
+
+  @REQ-1.3
+  Rule: The list shows all reports, with the newest first
+
+    @REQ-1.3.1
+    Example: Two reports in the list
+      Given an "Accident" is reported at "Carl Berners plass"
+      And "Roadworks" is reported at "Majorstuen"
+      When Kari opens the list of reports
+      Then she sees "Roadworks" above "Accident" in the list
+
+    @REQ-1.3.2
+    Example: Kari opens a report from the list
+      Given an "Accident" is reported at "Carl Berners plass" with the description "Two cars, left lane closed"
+      And Kari has the list of reports open
+      When she selects "Two cars, left lane closed" in the list
+      Then she sees the map
+      And she sees the description "Two cars, left lane closed"
+
+  @REQ-1.4
+  Rule: The front page shows how many incidents are reported
+
+    @REQ-1.4.1
+    Example: Two incidents are reported
+      Given an "Accident" is reported at "Carl Berners plass"
+      And "Roadworks" is reported at "Majorstuen"
+      When Kari opens the front page
+      Then she sees "2 traffic incidents"
 ```
 
 ```gherkin
@@ -164,20 +192,25 @@ Node 20 and Node 26. libSQL has no binary for Windows on ARM.
 
 ### Map
 
-- Tiles come from OpenStreetMap: `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. No API key.
-- Show "© OpenStreetMap contributors" on the map, with a link to the copyright page.
-- The tile address is one setting, so that it can be changed if a network blocks it.
-- Do not download tiles in bulk, and do not store them for offline use. The OpenStreetMap policy forbids it.
-- If tiles do not load, the dots and the report form still work.
-- Automated tests use a local placeholder tile and never call the tile server.
-- The map opens on Oslo.
+- The map of Oslo is one file in the repository, `frontend/src/map/oslo.svg`. It has streets, rails and water, and it
+  has no place names. The app needs no tile server and no internet connection.
+- The data comes from OpenStreetMap, under the ODbL licence. Show "© OpenStreetMap contributors" on the map, with a
+  link to the copyright page.
+- The map stops at the edge of the file: latitude 59.84 to 60.00, longitude 10.50 to 11.00.
+
+### Pages and design
+
+- The address has the page: `#map`, `#reports` and `#about`. With no `#`, the app shows the front page.
+- The map is behind all pages. A report and the form open in a panel on top of the map.
+- The design is a light head-up display: white, black and one magenta. Do not add more colours for decoration.
+- An icon shows the type of an incident, so that nobody must tell colours apart.
 
 ### Data and security
 
 - All incidents are invented. No personal data, no login.
 - The servers listen on `localhost` only.
 - The browser shows a description as text, never as HTML.
-- Reports stay in the local SQLite file, which git ignores. The map is the only part of the app that uses the internet.
+- Reports stay in the local SQLite file, which git ignores. The app does not use the internet.
 - No keys or passwords in the repository.
 
 ## 5. Commands

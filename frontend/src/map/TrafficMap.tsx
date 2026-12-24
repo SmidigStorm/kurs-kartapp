@@ -1,18 +1,14 @@
-import { divIcon, type LatLng, type Map as LeafletMap } from 'leaflet';
-import { type ReactNode, useState } from 'react';
-import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet';
-import { START_CENTER, START_ZOOM } from './start.ts';
-import { TILE_ATTRIBUTION, TILE_URL } from './tiles.ts';
+import { divIcon, type Map as LeafletMap } from 'leaflet';
+import type { ReactNode, Ref } from 'react';
+import { ImageOverlay, MapContainer, Marker, useMapEvents, ZoomControl } from 'react-leaflet';
+import { Crosshair } from './Crosshair.tsx';
+import osloUrl from './oslo.svg?no-inline';
+import { type Position, toPosition } from './position.ts';
+import { MAP_BOUNDS, START_CENTER, START_ZOOM } from './start.ts';
 
-export type Position = { latitude: number; longitude: number };
+const selectedIcon = divIcon({ className: 'dot dot-selected', iconSize: [60, 60] });
 
-const selectedIcon = divIcon({ className: 'dot dot-selected', iconSize: [26, 26] });
-
-// The map repeats to the east and the west, so wrap() brings the longitude back to -180 to 180.
-function toPosition(point: LatLng): Position {
-  const { lat, lng } = point.wrap();
-  return { latitude: lat, longitude: lng };
-}
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
 
 function ClickListener({ onSelect }: { onSelect: (position: Position) => void }) {
   useMapEvents({ click: (event) => onSelect(toPosition(event.latlng)) });
@@ -20,19 +16,30 @@ function ClickListener({ onSelect }: { onSelect: (position: Position) => void })
 }
 
 type Props = {
+  ref: Ref<LeafletMap>;
+  /** The place that a person selected for a new report. */
   selected: Position | null;
   onSelect: (position: Position) => void;
   children: ReactNode;
 };
 
-export function TrafficMap({ selected, onSelect, children }: Props) {
-  const [map, setMap] = useState<LeafletMap | null>(null);
-
+export function TrafficMap({ ref, selected, onSelect, children }: Props) {
   return (
-    <section aria-label="Map">
-      <MapContainer ref={setMap} center={[START_CENTER.latitude, START_CENTER.longitude]} zoom={START_ZOOM}>
-        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
+    <section className="map" aria-label="Map">
+      <MapContainer
+        ref={ref}
+        center={[START_CENTER.latitude, START_CENTER.longitude]}
+        zoom={START_ZOOM}
+        minZoom={START_ZOOM}
+        maxZoom={START_ZOOM + 3}
+        maxBounds={MAP_BOUNDS}
+        maxBoundsViscosity={1}
+        zoomControl={false}
+      >
+        <ImageOverlay url={osloUrl} bounds={MAP_BOUNDS} attribution={ATTRIBUTION} />
+        <ZoomControl position="bottomright" />
         <ClickListener onSelect={onSelect} />
+        <Crosshair />
         {children}
         {selected && (
           <Marker
@@ -43,14 +50,6 @@ export function TrafficMap({ selected, onSelect, children }: Props) {
           />
         )}
       </MapContainer>
-      {/* A person who uses only the keyboard moves the map with the arrow keys and selects here. */}
-      <button
-        type="button"
-        className="select-centre"
-        onClick={() => map && onSelect(toPosition(map.closePopup().getCenter()))}
-      >
-        Report at the centre of the map
-      </button>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import type { Position } from '../frontend/src/map/TrafficMap.tsx';
+import type { Position } from '../frontend/src/map/position.ts';
 
 const PLACES: Record<string, Position> = {
   'Carl Berners plass': { latitude: 59.9263, longitude: 10.7766 },

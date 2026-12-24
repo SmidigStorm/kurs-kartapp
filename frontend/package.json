@@ -6,6 +6,7 @@
     "dev": "vite"
   },
   "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
     "contract": "*",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",

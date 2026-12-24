@@ -30,7 +30,7 @@ describe('ReportForm', () => {
   });
 
   const fillIn = async () => {
-    await userEvent.selectOptions(screen.getByLabelText('Type'), 'Queue');
+    await userEvent.click(screen.getByRole('radio', { name: 'Queue' }));
     await userEvent.type(screen.getByLabelText('Description'), 'Long queue');
   };
   const send = () => userEvent.click(screen.getByRole('button', { name: 'Report' }));

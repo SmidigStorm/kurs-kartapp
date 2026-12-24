@@ -47,6 +47,16 @@ Given(
 
 When(/^\w+ opens the map(?: again)?$/, async ({ mapPage }) => mapPage.open());
 
+Given('{word} has the list of reports open', async ({ mapPage }, _name: string) => mapPage.openList());
+
+When('{word} opens the list of reports', async ({ mapPage }, _name: string) => mapPage.openList());
+
+When('{word} opens the front page', async ({ mapPage }, _name: string) => mapPage.openFrontPage());
+
+When('she selects {string} in the list', async ({ mapPage }, description: string) =>
+  mapPage.list.filter({ hasText: description }).getByRole('button').click(),
+);
+
 When('she selects the dot at {string}', async ({ mapPage }, placeName: string) =>
   mapPage.selectPlace(placeName),
 );
@@ -83,6 +93,19 @@ Then('she sees the map with no dots', async ({ mapPage, page }) => {
 });
 
 Then('there is no dot at {string}', async ({ mapPage }, placeName: string) => mapPage.expectNoDot(placeName));
+
+Then('she sees {string} above {string} in the list', async ({ mapPage }, first: string, second: string) => {
+  await expect(mapPage.list).toHaveText([new RegExp(first), new RegExp(second)]);
+});
+
+Then('she sees the map', async ({ mapPage, page }) => {
+  await expect(page).toHaveURL(/#map$/);
+  await expect(mapPage.list).toHaveCount(0);
+});
+
+Then('she sees {string}', async ({ page }, text: string) => {
+  await expect(page.getByText(text)).toBeVisible();
+});
 
 Then('she sees the type {string}', async ({ mapPage }, type: string) => {
   await expect(mapPage.report.getByRole('heading')).toHaveText(type);

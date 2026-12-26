@@ -3,4 +3,4 @@ requirements: features
 output: site
 results: results/cucumber.json
 issues:
-  - pattern: "^@(ITEM-\\d+)$"
+  - pattern: "^@(SPEC-\\d+)$"

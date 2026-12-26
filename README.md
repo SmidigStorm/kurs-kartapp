@@ -38,6 +38,7 @@ contract/    The incident types and the validation, used by the backend and the 
 backend/     HTTP API (Hono) and SQLite database (Drizzle)
 frontend/    React app with a Leaflet map
 features/    The requirements, in Gherkin
+specs/       One folder for each wish: the spec, the plan and the tasks
 e2e/         The code that runs the requirements in a browser (Playwright)
 tools/       The requirements viewer, one built file
 ```
@@ -50,16 +51,20 @@ Start with this wish:
 
 > "There are too many dots. I only want to see the types I care about."
 
-Four skills take a wish to working code. Run them in Claude Code, one after the other:
+[Spec Kit](https://github.com/github/spec-kit) takes a wish to working code. It is already in this repository, so you
+install nothing. Run the skills in Claude Code, one after the other:
 
 | Skill | What it does | What you do |
 |---|---|---|
-| `/sdd-spec <wish>` | Writes the rules and the examples | Answer the questions |
-| `/sdd-plan ITEM-1` | Compares two solutions | Select one |
-| `/sdd-tasks ITEM-1` | Lists each change | Read the list |
-| `/sdd-implement ITEM-1` | Builds it, with the test first | Try the result |
+| `/speckit-specify <wish>` | Writes the rules and the examples | Read them |
+| `/speckit-clarify` | Asks about what is not clear | Answer the questions |
+| `/speckit-plan` | Decides how to build it | Read the plan |
+| `/speckit-tasks` | Lists each change | Read the list |
+| `/speckit-implement` | Builds it, with the test first | Try the result |
+| `/speckit-converge` | Compares the code with the spec, and adds tasks for what is missing | Run implement again if there are new tasks |
 
-Tired of questions? Say "make up the rest". The skill then marks each guess with `@assumption`.
+The files are in `specs/`, and the requirements are also in `features/`. The principles that the agent follows are in
+`.specify/memory/constitution.md`.
 
 Work on your own branch. Do not push to this repository. [SPEC.md](SPEC.md) has more wishes in section 7.
 

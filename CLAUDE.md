@@ -14,7 +14,8 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 | `frontend/src/navigation/`, `pages/` | The menu, the front page and the About page |
 | `features/` | The requirements. Each example runs as a test in a browser |
 | `e2e/` | `steps/` connects the examples to `MapPage.ts`. `places.ts` has the position of each place name |
-| `.sdd/` | Work items with plans and tasks |
+| `specs/` | One folder for each wish, with the spec, the plan and the tasks |
+| `.specify/` | Spec Kit: the constitution, the templates and the scripts |
 
 ## Commands
 
@@ -29,7 +30,8 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 ## Rules
 
 - A change is done only when all four checks pass.
-- Change the requirement in `features/` before you change the behaviour. Use the `sdd-` skills for a new wish.
+- Change the requirement in `features/` before you change the behaviour. `features/README.md` has the format.
+- Use the `speckit-` skills only when the user asks for Spec Kit. Its principles are in `.specify/memory/constitution.md`.
 - Declare each value that the backend and the frontend share one time, in `contract/`.
 - Show text from people as text, never as HTML.
 - Use the colours at the top of `index.css`. Show a type with its icon, not with a colour.

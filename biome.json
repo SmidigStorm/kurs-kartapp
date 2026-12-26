@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**/*.{ts,tsx,mjs,json,css,html}", "!backend/drizzle", "!tools"] },
+  "files": { "includes": ["**/*.{ts,tsx,mjs,json,css,html}", "!backend/drizzle", "!tools", "!.specify"] },
   "formatter": { "indentStyle": "space", "lineWidth": 110 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
   "linter": {

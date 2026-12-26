@@ -16,3 +16,14 @@ it('lists the newest incident first', async () => {
 
   expect((await incidents.list()).map((incident) => incident.description)).toEqual(['second', 'first']);
 });
+
+it('lists the last saved incident first when two have the same time', async () => {
+  const incidents = incidentRepository(await openDatabase(':memory:'));
+  const report = { type: 'QUEUE', latitude: 59.9, longitude: 10.7 } as const;
+
+  vi.setSystemTime('2027-01-01T10:00:00Z');
+  await incidents.add({ ...report, description: 'first' });
+  await incidents.add({ ...report, description: 'second' });
+
+  expect((await incidents.list()).map((incident) => incident.description)).toEqual(['second', 'first']);
+});

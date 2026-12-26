@@ -234,8 +234,11 @@ The repository contains:
 
 - **`CLAUDE.md`**, short: what the app is, the folders, the commands, and the rule that a change is done
   only when the tests pass.
-- **Four skills and one reviewer agent**, from the `sdd-lite` kit: `sdd-spec`, `sdd-plan`, `sdd-tasks` and
-  `sdd-implement`, plus `spec-reviewer`. Work items are Markdown files in the repository.
+- **Spec Kit 1.5.1**, installed with `specify init --here --integration claude --script sh`. The skills are in
+  `.claude/skills/speckit-*`, and the participants install nothing. The scripts use bash. On Windows, Git Bash runs them.
+- **A constitution** in `.specify/memory/constitution.md`. It tells Spec Kit to write the requirements in `features/`
+  also, and to always write tests.
+- **`features/README.md`**: the format of the feature files, with the id tags and the open questions that the viewer reads.
 - **The requirements viewer**, a neutral version of Grimoire. It reads `features/`, runs only on the
   local computer, and shows each requirement with its rules, examples, open questions and test results.
 
@@ -245,16 +248,12 @@ Changes that are necessary in the viewer:
 - Add English text. That version has Norwegian text only.
 - Read requirements from `features/` and the test report from `results/cucumber.json`.
 
-Changes that are necessary in the kit:
-
-- `sdd-spec` gives each requirement, rule and example an id tag, as in section 3. The viewer needs them.
-- `sdd-spec` writes an open question in the feature file in the format that the viewer reads.
-
 No MCP server is set up in the repository. Participants connect one themselves.
 
 ## 7. Extensions
 
-The wishes are short and not fully clear on purpose. The pair uses `sdd-spec` to find out what they mean.
+The wishes are short and not fully clear on purpose. The pair uses `/speckit-specify` and
+`/speckit-clarify` to find out what they mean.
 
 **First extension, for all pairs**
 
@@ -280,6 +279,6 @@ The base app is ready when:
 1. A fresh clone on Node 20.19 and on the current LTS gets PASS from `npm run verify-setup`.
 2. `npm run typecheck`, `npm run lint`, `npm test` and `npm run test:e2e` pass on both versions.
 3. The requirements viewer shows REQ-1 and REQ-2 with all examples passed.
-4. Somebody has built the first extension with the four skills, from the wish to passing tests, in a
+4. Somebody has built the first extension with Spec Kit, from the wish to passing tests, in a
    separate clone. That solution is not in this repository.
 5. Installation is tested on macOS, Windows and Linux.

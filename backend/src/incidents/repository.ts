@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Incident, NewIncident } from 'contract';
-import { desc } from 'drizzle-orm';
+import { desc, sql } from 'drizzle-orm';
 import type { Db } from '../db/client.ts';
 import { incidentsTable } from './table.ts';
 
@@ -8,7 +8,7 @@ import { incidentsTable } from './table.ts';
 export function incidentRepository(db: Db) {
   return {
     async list(): Promise<Incident[]> {
-      return db.select().from(incidentsTable).orderBy(desc(incidentsTable.reportedAt));
+      return db.select().from(incidentsTable).orderBy(desc(incidentsTable.reportedAt), desc(sql`rowid`));
     },
 
     async add(incident: NewIncident): Promise<Incident> {

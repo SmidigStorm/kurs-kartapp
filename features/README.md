@@ -3,7 +3,7 @@
 The feature file is the requirement and the test. The requirements viewer shows it.
 
 ```gherkin
-@REQ-3 @ITEM-1
+@REQ-3 @SPEC-1
 Feature: Edit a report
   A road user corrects a report that is wrong.
 
@@ -25,15 +25,16 @@ Feature: Edit a report
 
 - `@REQ-3` is on the feature. Use the next free number in `features/`.
 - `@REQ-3.1` is on the rule. `@REQ-3.1.1` is on the example.
-- `@ITEM-1` is on the feature. It connects the feature to the work item.
+- `@SPEC-1` is on the feature. It connects the feature to the folder `specs/001-<name>`. Use it only when the feature has a
+  folder in `specs/`.
 - `@assumption` is on each example that depends on a guess.
 - Do not change or use again an id that is in use.
 
 ## One feature is one capability
 
-Give the feature and the file the name of the capability: `edit-report.feature`. Do not use the id of the item.
+Give the feature and the file the name of the capability: `edit-report.feature`. Do not use the number of the spec.
 
-If the wish changes a capability that has a feature file, change that file. Add the tag of the item to the feature.
+If the wish changes a capability that has a feature file, change that file. Add the tag of the spec to the feature.
 
 ## Open questions
 

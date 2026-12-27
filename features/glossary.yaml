@@ -1,0 +1,10 @@
+terms:
+  - term: incident
+    definition: Something on the road that other people should know about.
+    also: [incidents]
+  - term: report
+    definition: "What a person writes about an incident: type, description and position."
+    also: [reports]
+  - term: dot
+    definition: The mark on the map that shows where an incident is.
+    also: [dots]

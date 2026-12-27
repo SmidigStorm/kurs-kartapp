@@ -29,7 +29,7 @@ npm run dev
 | `npm run format` | Corrects the format and the simple lint errors |
 | `npm test` | Runs the unit and integration tests |
 | `npm run test:e2e` | Runs the requirements as tests in a browser |
-| `npm run requirements` | Shows the requirements and the last test results on http://localhost:4173 |
+| `npm run requirements` | Shows the requirements and the last test results in Grimoire, on http://localhost:4173 |
 
 ## How the code is organised
 
@@ -38,9 +38,9 @@ contract/    The incident types and the validation, used by the backend and the 
 backend/     HTTP API (Hono) and SQLite database (Drizzle)
 frontend/    React app with a Leaflet map
 features/    The requirements, in Gherkin
-specs/       One folder for each wish: the spec, the plan and the tasks
+openspec/    One folder for each change: the proposal, the flow, the design and the tasks
 e2e/         The code that runs the requirements in a browser (Playwright)
-tools/       The requirements viewer, one built file
+tools/       Grimoire, which shows the requirements
 ```
 
 A report goes through these files: `ReportForm.tsx` → `api.ts` → `routes.ts` → `repository.ts`.
@@ -51,20 +51,18 @@ Start with this wish:
 
 > "There are too many dots. I only want to see the types I care about."
 
-[Spec Kit](https://github.com/github/spec-kit) takes a wish to working code. It is already in this repository, so you
-install nothing. Run the skills in Claude Code, one after the other:
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) takes a wish to working code, one step at a time, and Grimoire shows the
+requirements on the way. Both are already in this repository, so you install nothing. Run the skills in Claude Code:
 
 | Skill | What it does | What you do |
 |---|---|---|
-| `/speckit-specify <wish>` | Writes the rules and the examples | Read them |
-| `/speckit-clarify` | Asks about what is not clear | Answer the questions |
-| `/speckit-plan` | Decides how to build it | Read the plan |
-| `/speckit-tasks` | Lists each change | Read the list |
-| `/speckit-implement` | Builds it, with the test first | Try the result |
-| `/speckit-converge` | Compares the code with the spec, and adds tasks for what is missing | Run implement again if there are new tasks |
+| `/openspec-new-change <wish>` | Makes a folder for the change | Say what you want |
+| `/openspec-continue-change` | Writes the next part: the proposal, the flow, the requirements, the design and the tasks | Run it one time for each part, answer the questions and read the result |
+| `/openspec-apply-change` | Builds it, with the test first | Try the result |
+| `/openspec-verify-change` | Compares the code with the tasks and the design | Correct what is missing |
+| `/openspec-archive-change` | Closes the change | |
 
-The files are in `specs/`, and the requirements are also in `features/`. The principles that the agent follows are in
-`.specify/memory/constitution.md`.
+The changes are in `openspec/changes/`, and the requirements are in `features/`. Run `npm run requirements` to read them.
 
 Work on your own branch. Do not push to this repository. [SPEC.md](SPEC.md) has more wishes in section 7.
 

@@ -1,0 +1,137 @@
+name: grimoire
+version: 1
+description: Proposal, the flow of the person, Gherkin requirements in features/, design when necessary, tasks
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Why the change is necessary and what it changes
+    template: proposal.md
+    instruction: |
+      Write the proposal, at most one page. The first heading is the title of the
+      change. Grimoire shows it as the title of the issue.
+      The name of the change folder is also the Gherkin tag of its
+      requirements (change `invite-members` -> tag `@invite-members`).
+      Do not write a Capabilities section. This project has no delta specs.
+    requires: []
+
+  - id: flow
+    generates: flow.md
+    description: What the person does, one activity after the other, before a rule is written
+    template: flow.md
+    instruction: |
+      A flow is what people do, one activity after the other, to get a
+      result. An activity of a flow is a requirement or a different flow: a
+      flow has no steps of its own, and one feature file is one activity.
+      The flows are in `features/flows.yaml`. A flow belongs to the
+      product, and no domain owns it. The user types are in
+      `features/users.yaml`, and a feature names the user types that do
+      it with their tags. These files are a part of the requirements: edit
+      them directly on the branch of this change. Read `references/flow.md`
+      of the skill `gherkin-requirements` for the format and the rules
+      FLOW-1 to FLOW-8.
+
+      Does the change give a person something new to do, or change the
+      order of what she does?
+      - Yes: interview the owner in the chat. Ask what the result is, what
+        starts the work, what happens first and next, and which type of
+        person does each activity. For each activity, find the requirement
+        that is this activity. An activity with no requirement gets a new
+        feature file with the next free `@REQ-n`, the tag of its user type,
+        a name with a verb, one sentence and no rules: Grimoire shows it as
+        a gap. A requirement that includes two activities is divided.
+        Activities that make a result of their own become a sub-flow. Write
+        the flow in `features/flows.yaml` and show it on the page Flows
+        of Grimoire (`npm run requirements`). Get a yes on the flow
+        before the requirements step starts. When the change has screens,
+        the wireframe of the skill `design-prototype` can show the
+        activities to the owner here.
+      - No (a correction, a bug, a limit that moves): change no flow.
+
+      Then write `flow.md` in the change folder: the flows and the
+      activities that this change added, changed or moved, or the one line
+      "No activity changes." with the reason.
+    requires:
+      - proposal
+
+  - id: requirements
+    generates: requirements.md
+    description: The Gherkin feature files that this change adds or edits
+    template: requirements.md
+    instruction: |
+      The requirements of this project are the Gherkin feature files in
+      `features/<domain>/` at the repository root. They are the only
+      source of the requirements. Edit them directly on the branch of this
+      change. Do not write files in `openspec/specs/` or in a `specs/`
+      folder of the change.
+
+      1. Use the skill `gherkin-requirements`. Interview the owner in the
+         chat: agree the rules first, then write the examples. Work one
+         activity of the flow at a time. A requirement is the need of the
+         person, not the design (NEED-1 to NEED-8): a visual form, a
+         component, a layout or a device is not a rule. Start
+         `npm run requirements` so that the owner can read the result on
+         http://localhost:4173.
+      2. Add or edit the feature files. A new requirement gets the next free
+         `@REQ-n`, and each rule gets `@REQ-n.m`.
+      3. Put the tag `@<change name>` on what this change adds or edits: on
+         the feature when the whole requirement is new, or else on the rule
+         or the example.
+      4. Write an open question as a `# QUESTION:` comment in the feature
+         file. The requirements step is not done while a question is open.
+      5. Each example gets an id, `@REQ-n.m.k`, and runs as a test in a
+         browser. Use the steps that exist when they fit.
+      6. A new requirement is an activity of a person: put its id at its
+         place in a flow in `features/flows.yaml`, and give the feature
+         the tag of each user type that does it. A requirement of the flow that
+         still has no rules is a gap: tell the owner.
+      7. Then write `requirements.md` in the change folder. List each feature
+         file that this change added, changed or removed. This file is the
+         record that the requirements step is done.
+    requires:
+      - flow
+
+  - id: design
+    generates: design.md
+    description: Technical design. Write it only when the change needs one
+    template: design.md
+    instruction: |
+      Read CLAUDE.md first. Create design.md only if one
+      of these applies. If none applies, skip this artifact.
+      - The change touches more than one module or adds a new pattern.
+      - The change adds a dependency or changes the data model.
+      - The change has a security, performance or migration risk.
+      - The change has screens. Then the design is necessary: use the skill
+        `design-prototype`. It has two levels, and the owner approves each:
+        a wireframe in grey tones for the concept, then a front-end design
+        in the colours and the components of the app. The files are in
+        `design/` in the change folder.
+
+      A design choice that the requirements do not hold (how a thing looks,
+      which component shows it) is recorded here.
+    requires:
+      - requirements
+
+  - id: tasks
+    generates: tasks.md
+    description: Implementation checklist with trackable tasks
+    template: tasks.md
+    instruction: |
+      Before you write the tasks, decide if the change needs a design.md
+      (the list is in the design step). A change with screens needs one. If
+      the change has a design.md, read it first.
+      One task for each small step that leaves the tests green. Each example
+      in the feature files of the change runs in a browser: write the step
+      definitions that are missing in e2e/steps/. Logic with many cases
+      gets a unit test also. The last tasks are the checks:
+      `npm run typecheck`, `npm run lint`, `npm test` and
+      `npm run test:e2e`. No example of the change is skipped.
+    requires:
+      - requirements
+
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Read the flows that flow.md lists and the feature files that
+    requirements.md lists, then do the tasks.
+    Write the test of an example before the code that makes it pass.

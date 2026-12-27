@@ -1,0 +1,7 @@
+users:
+  - name: Road user
+    description: A person who drives, cycles or walks in Oslo.
+  - name: Operator
+    description: A person who works at the control room, day and night.
+  - name: Crew
+    description: A person who clears the road.

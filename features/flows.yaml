@@ -1,0 +1,10 @@
+flows:
+  - name: Know what is on the road
+    trigger: A road user is going out on the road
+    outcome: The road user knows where the incidents are
+    activities: [REQ-1]
+
+  - name: Tell other people about an incident
+    trigger: A road user sees something on the road
+    outcome: The incident is on the map for all to see
+    activities: [REQ-2, REQ-1]

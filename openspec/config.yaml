@@ -1,0 +1,15 @@
+schema: grimoire
+skillsScope: project
+
+context: |
+  Run the CLI as `npx openspec`.
+  The requirements are the Gherkin feature files in features/<domain>/. They are the only source of the requirements, and
+  each example runs as a test in a browser. features/README.md has the format, the tags and the open questions. Read it
+  before you write a feature file. features/flows.yaml has what people do, and features/users.yaml has the user types.
+  A change edits these files directly. There are no delta specs and no openspec/specs/ folder.
+  The structure, the commands and the rules of the code are in CLAUDE.md.
+  The name of a change folder is the Gherkin tag of the requirements that it adds or changes.
+  Write all files in English. Talk to the people in the language that they use.
+  A pair of people decides what the app does. Ask one question at a time, with a recommended answer, and ask only what
+  changes the result. Keep the change small.
+  Do not push.

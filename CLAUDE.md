@@ -14,8 +14,8 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 | `frontend/src/navigation/`, `pages/` | The menu, the front page and the About page |
 | `features/` | The requirements. Each example runs as a test in a browser |
 | `e2e/` | `steps/` connects the examples to `MapPage.ts`. `places.ts` has the position of each place name |
-| `specs/` | One folder for each wish, with the spec, the plan and the tasks |
-| `.specify/` | Spec Kit: the constitution, the templates and the scripts |
+| `openspec/changes/` | One folder for each change that is planned with OpenSpec |
+| `tools/grimoire/` | Grimoire, which shows the requirements. One built file: do not read it |
 
 ## Commands
 
@@ -25,13 +25,15 @@ A small app. A person puts a dot on a map and reports a traffic incident at that
 - `npm run test:e2e -- --grep "@REQ-1.2.1"`: one example
 - `npm run db:generate`: make a migration after a change to a `table.ts` file
 - `npm run reset`: make the database again with example incidents
-- `npm run requirements`: show the requirements and the test results
+- `npm run requirements`: show the requirements, the flows and the test results in Grimoire
 
 ## Rules
 
 - A change is done only when all four checks pass.
 - Change the requirement in `features/` before you change the behaviour. `features/README.md` has the format.
-- Use the `speckit-` skills only when the user asks for Spec Kit. Its principles are in `.specify/memory/constitution.md`.
+- Use the skills `openspec*`, `gherkin-requirements` and `design-prototype` only when the user asks for OpenSpec or Grimoire,
+  or names the skill.
+- Run OpenSpec as `npx openspec`. The skills write `openspec`, but it is installed in this repository only.
 - Declare each value that the backend and the frontend share one time, in `contract/`.
 - Show text from people as text, never as HTML.
 - Use the colours at the top of `index.css`. Show a type with its icon, not with a colour.

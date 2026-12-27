@@ -1,9 +1,12 @@
 # Feature files
 
-The feature file is the requirement and the test. The requirements viewer shows it.
+The feature file is the requirement and the test. Grimoire shows it: `npm run requirements`.
+
+Each feature file is in the folder of its domain, for example `features/incidents/edit-report.feature`. A new domain is a
+new folder with a `domain.md`. `flows.yaml` has what people do: features in an order.
 
 ```gherkin
-@REQ-3 @SPEC-1
+@REQ-3 @road-user @edit-report
 Feature: Edit a report
   A road user corrects a report that is wrong.
 
@@ -25,21 +28,22 @@ Feature: Edit a report
 
 - `@REQ-3` is on the feature. Use the next free number in `features/`.
 - `@REQ-3.1` is on the rule. `@REQ-3.1.1` is on the example.
-- `@SPEC-1` is on the feature. It connects the feature to the folder `specs/001-<name>`. Use it only when the feature has a
-  folder in `specs/`.
+- `@road-user`, `@operator` or `@crew` is on the feature. It says who does this. The user types are in `users.yaml`.
+- `@edit-report` is the name of a folder in `openspec/changes/`. It is on the feature, the rule or the example that the
+  change adds. Use it only when the work has a folder there.
 - `@assumption` is on each example that depends on a guess.
 - Do not change or use again an id that is in use.
 
 ## One feature is one capability
 
-Give the feature and the file the name of the capability: `edit-report.feature`. Do not use the number of the spec.
+Give the feature and the file the name of the capability: `edit-report.feature`. Do not use the name of the change.
 
-If the wish changes a capability that has a feature file, change that file. Add the tag of the spec to the feature.
+If the wish changes a capability that has a feature file, change that file. Put the tag of the change on what is new.
 
 ## Open questions
 
 Write each open question as a comment below the description of the feature. Use the format in the example:
-`# QUESTION:` and then, on the next line, `# Owner:`. The viewer shows the feature as not ready.
+`# QUESTION:` and then, on the next line, `# Owner:`. Grimoire shows the feature as not ready.
 Remove the comment when the question has an answer. The answer becomes a rule or an example.
 
 ## Good examples

@@ -1,2 +1,0 @@
-# The Spec Kit scripts run in bash, also on Windows.
-*.sh text eol=lf

@@ -9,10 +9,10 @@ export default defineConfig({
   testDir: defineBddConfig({
     features: 'features/**/*.feature',
     steps: 'e2e/**/*.ts',
-    // An example that nobody has built yet is skipped, and the requirements viewer shows it as not run.
+    // An example that nobody has built yet is skipped, and Grimoire shows it as not run.
     missingSteps: 'skip-scenario',
   }),
-  // The requirements viewer reads the JSON report.
+  // Grimoire reads the JSON report.
   reporter: [['list'], cucumberReporter('json', { outputFile: 'results/cucumber.json' })],
   // All examples share one database, so they run one at a time.
   workers: 1,

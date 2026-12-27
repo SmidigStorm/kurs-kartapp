@@ -1,0 +1,7 @@
+# The requirements site. `npm run requirements` shows it on http://localhost:4173.
+title: Vektor
+language: en
+requirements: features
+output: site
+changes: openspec/changes
+results: results/cucumber.json

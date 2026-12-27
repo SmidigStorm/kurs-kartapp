@@ -43,7 +43,7 @@ An incident has these fields:
 These requirements become the feature files in `features/`. The end-to-end tests run them.
 
 ```gherkin
-@REQ-1
+@REQ-1 @road-user
 Feature: See incidents on the map
   A road user sees where incidents are, and reads what others reported.
 
@@ -106,7 +106,7 @@ Feature: See incidents on the map
 ```
 
 ```gherkin
-@REQ-2
+@REQ-2 @road-user
 Feature: Report an incident
   A road user puts a dot on the map and writes what happened there.
 
@@ -168,9 +168,9 @@ TypeScript in all parts, in one npm workspace:
 | `contract/` | Incident types and the request and response schemas (Zod). Each value is declared here once |
 | `backend/` | HTTP API with Hono. SQLite through Drizzle |
 | `frontend/` | React and Vite. Map with Leaflet |
-| `features/` | The requirements as Gherkin |
+| `features/` | The requirements as Gherkin, one folder for each domain |
 | `e2e/` | Test steps, run with Playwright through playwright-bdd |
-| `tools/requirements-viewer/` | The requirements viewer, one built file (section 6) |
+| `tools/grimoire/` | Grimoire, one built file (section 6) |
 
 API:
 
@@ -224,7 +224,7 @@ Node 20 and Node 26. libSQL has no binary for Windows on ARM.
 | `npm run lint`, `npm run format` | Checks the code with Biome, or corrects it |
 | `npm test` | Unit and integration tests |
 | `npm run test:e2e` | Runs the feature files in a browser and writes the test report |
-| `npm run requirements` | Opens the requirements viewer on localhost |
+| `npm run requirements` | Opens Grimoire on localhost |
 
 The end-to-end tests use their own database. They must not change the database of the developer.
 
@@ -234,26 +234,21 @@ The repository contains:
 
 - **`CLAUDE.md`**, short: what the app is, the folders, the commands, and the rule that a change is done
   only when the tests pass.
-- **Spec Kit 1.5.1**, installed with `specify init --here --integration claude --script sh`. The skills are in
-  `.claude/skills/speckit-*`, and the participants install nothing. The scripts use bash. On Windows, Git Bash runs them.
-- **A constitution** in `.specify/memory/constitution.md`. It tells Spec Kit to write the requirements in `features/`
-  also, and to always write tests.
-- **`features/README.md`**: the format of the feature files, with the id tags and the open questions that the viewer reads.
-- **The requirements viewer**, a neutral version of Grimoire. It reads `features/`, runs only on the
-  local computer, and shows each requirement with its rules, examples, open questions and test results.
-
-Changes that are necessary in the viewer:
-
-- Remove the logo, the colours, the examples and the names from the version it is copied from.
-- Add English text. That version has Norwegian text only.
-- Read requirements from `features/` and the test report from `results/cucumber.json`.
+- **OpenSpec 2.4.1**, a package of the repository. The skills are in `.claude/skills/openspec*`, and the participants install
+  nothing. OpenSpec sends no usage data: `.claude/settings.json` turns it off.
+- **The schema `grimoire`** in `openspec/schemas/`. A change goes through a proposal, a flow, requirements, a design when
+  necessary, and tasks. The requirements are in `features/` only.
+- **Two more skills**: `gherkin-requirements` writes and reviews requirements, and `design-prototype` designs the screens.
+- **`features/README.md`**: the format of the feature files, with the id tags and the open questions that Grimoire reads.
+- **Grimoire**, a tool that reads `features/` and `openspec/changes/`. It runs only on the local computer, and shows each
+  requirement with its rules, examples, open questions and test results, the flows, and the changes.
 
 No MCP server is set up in the repository. Participants connect one themselves.
 
 ## 7. Extensions
 
-The wishes are short and not fully clear on purpose. The pair uses `/speckit-specify` and
-`/speckit-clarify` to find out what they mean.
+The wishes are short and not fully clear on purpose. The pair uses `/openspec-new-change` and
+`/openspec-continue-change` to find out what they mean.
 
 **First extension, for all pairs**
 
@@ -278,7 +273,7 @@ The base app is ready when:
 
 1. A fresh clone on Node 20.19 and on the current LTS gets PASS from `npm run verify-setup`.
 2. `npm run typecheck`, `npm run lint`, `npm test` and `npm run test:e2e` pass on both versions.
-3. The requirements viewer shows REQ-1 and REQ-2 with all examples passed.
-4. Somebody has built the first extension with Spec Kit, from the wish to passing tests, in a
+3. Grimoire shows REQ-1 and REQ-2 with all examples passed.
+4. Somebody has built the first extension with OpenSpec and Grimoire, from the wish to passing tests, in a
    separate clone. That solution is not in this repository.
 5. Installation is tested on macOS, Windows and Linux.

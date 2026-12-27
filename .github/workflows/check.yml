@@ -21,6 +21,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install chromium
       - run: npm run verify-setup
+      - run: npx --no-install openspec list
       - run: npm run reset
       - run: npm run test:e2e
-      - run: node tools/requirements-viewer/dist/viewer.mjs build
+      - run: node tools/grimoire/grimoire.mjs build

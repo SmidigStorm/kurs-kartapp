@@ -19,11 +19,12 @@
     "format": "biome check --write",
     "test": "vitest run",
     "test:e2e": "bddgen && playwright test",
-    "requirements": "node tools/requirements-viewer/dist/viewer.mjs serve",
+    "requirements": "node tools/grimoire/grimoire.mjs serve",
     "db:generate": "npm run db:generate -w backend"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@fission-ai/openspec": "2.4.1",
     "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -38,5 +39,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "overrides": {
+    "tar": "8.2.2"
   }
 }

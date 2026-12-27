@@ -4,7 +4,6 @@ data/
 results/
 site/
 .env*
-!tools/requirements-viewer/dist/
 
 .features-gen/
 test-results/

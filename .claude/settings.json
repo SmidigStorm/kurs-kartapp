@@ -1,0 +1,11 @@
+{
+  "env": {
+    "OPENSPEC_TELEMETRY": "0"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx openspec:*)",
+      "Bash(npx --no-install openspec:*)"
+    ]
+  }
+}
